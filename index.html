@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kitchen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --primary: #4A90E2;
+      --success: #00C896;
+      --danger: #FF4444;
+      --warning: #FFC107;
+      --lightBg: #F5F5F5;
+      --border: #E0E0E0;
+      --text: #1A1A1A;
+      --textSecondary: #999;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--primary);
+      color: white;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+      flex: 1;
+      text-align: center;
+    }
+
+    .header i {
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      background: var(--primary);
+      border-bottom: 1px solid #3a7dd1;
+    }
+
+    .tab {
+      padding: 10px;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .tab.active {
+      color: white;
+      border-bottom: 3px solid white;
+    }
+
+    /* CONTENT */
+    .content {
+      padding: 16px;
+    }
+
+    /* TODAY MEAL CARD */
+    .meal-card {
+      background: #E8F5E9;
+      border-left: 8px solid var(--success);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .meal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .meal-header-left {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .scan-btn {
+      background: var(--warning);
+      padding: 10px 16px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    .meal-content {
+      margin-top: 16px;
+      border-top: 1px solid rgba(0,200,150,0.3);
+      padding-top: 16px;
+    }
+
+    .meal-item {
+      background: white;
+      border: 2px solid var(--success);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .meal-left {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .veg-indicator {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 2px solid var(--success);
+      position: relative;
+    }
+
+    .veg-indicator::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* INFO BUTTONS */
+    .info-buttons {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .info-btn {
+      flex: 1;
+      background: var(--lightBg);
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+    }
+
+    .info-badge {
+      background: var(--primary);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* SECTIONS */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--textSecondary);
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .input-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    /* OUTLETS */
+    .outlet {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .outlet.selected {
+      border-color: var(--primary);
+      background: rgba(74,144,226,0.05);
+    }
+
+    /* FLOATING BUTTON */
+    .fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #FFD54F;
+      padding: 16px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      cursor: pointer;
+    }
+
+    /* MODALS */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .qr-modal {
+      width: 90%;
+      height: 80vh;
+      background: black;
+      border-radius: 16px;
+      position: relative;
+    }
+
+    .qr-frame {
+      width: 200px;
+      height: 200px;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .error-box {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      width: 85%;
+      text-align: center;
+    }
+
+    .profile {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: auto;
+      background: #FFE0E0;
+      box-shadow: 0 0 30px rgba(255,68,68,0.6);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-weight: bold;
+      margin: 16px 0;
+    }
+
+    .ok-btn {
+      color: var(--primary);
+      font-weight: bold;
+      text-align: right;
+      cursor: pointer;
+    }
+    /* LABEL */
+.label{
+  font-weight:600;
+  color:#555;
+  margin:12px 0 6px;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  border-radius:14px;
+  padding:12px;
+  margin-top:10px;
+  box-shadow:0 1px 4px rgba(0,0,0,.1);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* VEG / NONVEG ICON */
+.food-icon{
+  width:18px;
+  height:18px;
+  border:2px solid;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.food-icon span{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+}
+
+.veg{
+  border-color:var(--green);
+}
+.veg span{background:var(--green)}
+
+.nonveg{
+  border-color:var(--red);
+}
+.nonveg span{background:var(--red)}
+
+/* FLOATING BUTTON */
+:root{
+  --blue:#4a90f5;
+  --bg:#f4f6fb;
+  --green:#2ecc71;
+  --red:#e74c3c;
+  --yellow:#f1c40f;
+}
+.container {
+            max-width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Segoe UI, Arial, sans-serif;
+  background:var(--bg);
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <i class="fas fa-arrow-left"></i>
+    <h1>Kitchen</h1>
+    <div class="header-actions">
+      <i class="fas fa-bars"></i>
+      <i class="fas fa-bookmark"></i>
+      <i class="fas fa-qrcode"></i>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab">Live/Upcoming</div>
+    <div class="tab">Cancelled/Expired</div>
+    <div class="tab active">Daily Meal Booking</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- TODAY MEAL -->
+    <div class="meal-card">
+      <div class="meal-header">
+        <div class="meal-header-left">
+          <i class="fas fa-shopping-bag" style="color:var(--success)"></i>
+          Today's Meal
+        </div>
+        <div class="scan-btn" onclick="openQR()">
+          <i class="fas fa-qrcode"></i> Scan QR
+        </div>
+      </div>
+
+      <div class="meal-content">
+        <b>Breakfast</b>
+        <div class="meal-item">
+          <div class="meal-left">
+            <div class="veg-indicator"></div>
+            <div>
+              <div><b>Breakfast Veg</b></div>
+              <small>Outlet: Boys Hostel V Pure Veg Canteen</small>
+            </div>
+          </div>
+          <i class="fas fa-qrcode"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFO -->
+    <div class="info-buttons">
+      <div class="info-btn">
+        <div class="info-badge">i</div> Outlet Schedule
+      </div>
+      <div class="info-btn">
+        <div class="info-badge">i</div> Booking Time
+      </div>
+    </div>
+
+    <!-- DATE -->
+    <div class="section-title">
+      <i class="fas fa-calendar"></i> Select Date Range
+    </div>
+    <div class="input-box">
+      Jan 22, 2026 – Jan 22, 2026
+      <i class="fas fa-calendar-alt"></i>
+    </div>
+
+    <!-- OUTLETS -->
+    <div class="section-title">
+      <i class="fas fa-store"></i> Select Outlet
+    </div>
+
+  <div class="card">
+    <div>
+      <b>Kv Hostel Canteen Non Veg</b><br>
+      <small>Kitchen: Kv Hostel Canteen</small>
+    </div>
+    <div class="food-icon nonveg"><span></span></div>
+  </div>
+
+  <div class="card">
+    <div>
+      <b>Mahura Boys Hostel Canteen Non Veg</b><br>
+      <small>Kitchen: Mahura Boys Hostel</small>
+    </div>
+    <div class="food-icon nonveg"><span></span></div>
+  </div>
+
+  <div class="card">
+    <div>
+      <b>Kv Hostel Canteen Veg</b><br>
+      <small>Kitchen: Kv Hostel Canteen</small>
+    </div>
+    <div class="food-icon veg"><span></span></div>
+  </div>
+
+  <div class="card">
+    <div>
+      <b>Jagamara Boys Hostel Canteen Veg</b><br>
+      <small>Kitchen: Jagamara Boys Hostel</small>
+    </div>
+    <div class="food-icon veg"><span></span></div>
+  </div>
+
+</div>
+
+  <!-- FLOATING -->
+  <div class="fab">
+    <i class="fas fa-user"></i>
+  </div>
+
+  <!-- QR MODAL -->
+  <div class="modal" id="qrModal">
+    <div class="qr-modal" onclick="showError()">
+      <div class="qr-frame"></div>
+    </div>
+  </div>
+
+  <!-- ERROR MODAL -->
+  <div class="modal" id="errorModal">
+    <div class="error-box">
+      <div class="profile"></div>
+      <h3>Prashant Kumar</h3>
+      <p>Meal For: <b>Breakfast</b></p>
+      <p>Outlet: <b>Central Canteen - I</b></p>
+      <div class="error-msg">
+        Booked Meal Scanned in an Invalid<br/>Outlet.
+      </div>
+      <div class="ok-btn" onclick="closeError()">OK</div>
+    </div>
+  </div>
+
+  <script>
+    function openQR() {
+      document.getElementById('qrModal').classList.add('show');
+    }
+
+    function showError() {
+      document.getElementById('qrModal').classList.remove('show');
+      document.getElementById('errorModal').classList.add('show');
+    }
+
+    function closeError() {
+      document.getElementById('errorModal').classList.remove('show');
+    }
+
+    function selectOutlet(el) {
+      document.querySelectorAll('.outlet').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+  </script>
+
+</body>
+</html>
